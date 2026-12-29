@@ -149,10 +149,8 @@ object DeviceAudit {
         val secDetail = if (flagged.isEmpty()) {
             "Scanned installed user apps for combinations of SMS, Call Log, Overlay, Accessibility, and APK Install permissions. All clear."
         } else {
-            "Apps requesting 2+ sensitive permissions (verify these are trusted):
+                        "Apps requesting 2+ sensitive permissions (verify these are trusted):\n\n• " + flagged.joinToString("\n• ")
 
-• " + flagged.joinToString("
-• ")
         }
 
         items.add(
